@@ -1,9 +1,12 @@
+const ISO_4217_CURRENCY_FALLBACKS = new Set(['CUP']); // ISO 4217 seems to not have any CUP instance inside
+
 export function isSupportedCurrency(currency: string): boolean {
 	const normalizedCurrency = currency.trim().toUpperCase();
 
 	return (
 		/^[A-Z]{3}$/.test(normalizedCurrency) &&
-		Intl.supportedValuesOf('currency').includes(normalizedCurrency)
+		(Intl.supportedValuesOf('currency').includes(normalizedCurrency) ||
+			ISO_4217_CURRENCY_FALLBACKS.has(normalizedCurrency))
 	);
 }
 
